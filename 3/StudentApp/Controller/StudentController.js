@@ -9,21 +9,17 @@ exports.register = async (req, res) => {
         const isAvaliable = await student.findOne({ email })
 
         if (isAvaliable) {
-            res.status(209).json({
-                message: "email is avaliable"
-            })
+           return res.status(400).send("email avliable")
         }
 
         const hashed = await bcrypt.hash(password, 10)
 
         const post = await student.create({ name, email, password: hashed })
         if (!post) {
-            return res.status(209).json({
-                message: "failed post"
-            })
+            return res.status(209).send("failed to post");
         }
-        res.json(post)
-        //    return res.redirect("/login")
+        // res.json(post)
+      return res.redirect("/login");
     } catch (err) {
         console.error("error from post side", err)
     }
@@ -36,21 +32,13 @@ exports.login = async (req, res) => {
 
     const user = await student.findOne({ email })
     if (!user) {
-        return res.status(209).json({
-            message: "email is not avaliable"
-        })
+        return res.status(404).send("email is not avaliable");
     }
 
     const isMatch = await bcrypt.compare(password, user.password);
 
     if (!isMatch) {
-        return res.status(401).json({
-            message: "invalid password"
-        })
-    }else{
-        res.status(200).json({
-            message : "successfully register"
-        })
+        return res.status(401).send("invalid password");
     }
 
     req.session.student = { id: user._id, name: user.name, email: user.email };
