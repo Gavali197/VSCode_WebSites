@@ -46,6 +46,19 @@ exports.login = async (req, res) => {
 
 }
 
+exports.logout =(req, res, next)=>{
+    try{
+        req.session.destroy((err)=>{
+            if(err) return res.send("logout failed")
+
+                res.clearCookie("connect.sid")
+                res.redirect("/login")
+        })
+    }catch(err){
+        next(err)
+    }
+}
+
 exports.productAdd = async (req, res) => {
     try {
         const post = await Product.create(req.body)
