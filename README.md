@@ -184,6 +184,51 @@ class EmployeeDatabase:
         for emp in self.__employees:
             emp.display_details()
 
+# ================================== 
+# Regression
+
+
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error, r2_score
+
+# Step 1: Load dataset
+df = pd.read_csv(r"D:\Programs\python\Regression\Student_Performance.csv")
+
+# Step 2: Convert Yes/No into 1/0
+df['Extracurricular Activities'] = (
+    df['Extracurricular Activities'].map({'Yes': 1, 'No': 0})
+)
+
+# Step 3: Select input and output
+X = df.drop('Performance Index', axis=1)
+y = df['Performance Index']
+
+# Step 4: Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Step 5: Create model
+model = LinearRegression()
+
+# Step 6: Train model
+model.fit(X_train, y_train)
+
+# Step 7: Predict
+y_pred = model.predict(X_test)
+
+# Step 8: Evaluate
+print("Mean Squared Error:", mean_squared_error(y_test, y_pred))
+print("R2 Score:", r2_score(y_test, y_pred))
+
+# Step 9: Predict a new student's performance
+new_student = [[7, 80, 1, 8, 5]]
+
+prediction = model.predict(new_student)
+
+print("Predicted Performance Index:", prediction)
 
 
 
